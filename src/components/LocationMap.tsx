@@ -9,7 +9,10 @@ type Props = {
 export default function LocationMap({ location, onReady }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<import('leaflet').Map | null>(null);
+  const onReadyRef = useRef(onReady);
   const [failed, setFailed] = useState(false);
+
+  onReadyRef.current = onReady;
 
   useEffect(() => {
     let cancelled = false;
@@ -47,12 +50,14 @@ export default function LocationMap({ location, onReady }: Props) {
           .addTo(map)
           .bindPopup(`<strong>${location.name}</strong><br>${location.state}, India`);
 
-        setTimeout(() => {
-          map.flyTo([location.latitude, location.longitude], 13, { duration: 0.9 });
-        }, 200);
-
         mapRef.current = map;
-        onReady?.();
+
+        requestAnimationFrame(() => {
+          if (cancelled || !mapRef.current) return;
+          map.invalidateSize();
+          map.flyTo([location.latitude, location.longitude], 13, { duration: 0.9 });
+          onReadyRef.current?.();
+        });
       } catch {
         if (!cancelled) setFailed(true);
       }
@@ -64,7 +69,7 @@ export default function LocationMap({ location, onReady }: Props) {
       mapRef.current?.remove();
       mapRef.current = null;
     };
-  }, [location.id, location.latitude, location.longitude, location.name, location.state, onReady]);
+  }, [location.id, location.latitude, location.longitude, location.name, location.state]);
 
   if (failed) {
     return (

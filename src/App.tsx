@@ -151,6 +151,8 @@ export default function App() {
 
   const categoryInfo = CATEGORIES.find((c) => c.id === category);
 
+  const handleMapReady = useCallback(() => setMapReady(true), []);
+
   return (
     <>
       <div className="app">
@@ -263,7 +265,7 @@ export default function App() {
 
         {(step === 'map' || step === 'questions' || step === 'result') && location && (
           <section className="section fade-up">
-            <LocationMap location={location} onReady={() => setMapReady(true)} />
+            <LocationMap location={location} onReady={handleMapReady} />
             <div className="location-card">
               <div>
                 <div className="location-card-name">📍 {location.name}</div>
