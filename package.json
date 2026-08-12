@@ -5,7 +5,6 @@
   "type": "module",
   "description": "FixFr — Fix, for real. Who owns this civic problem? Static complaint routing for India.",
   "license": "MIT",
-  "author": "Shubhransh Gupta (https://github.com/shubhransh-gupta)",
   "homepage": "https://shubhransh-gupta.github.io/FixFR/",
   "repository": {
     "type": "git",

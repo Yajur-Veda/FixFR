@@ -19,7 +19,21 @@ git push -u origin main --force
 
 echo ""
 echo "✓ Pushed to https://github.com/shubhransh-gupta/FixFR"
+
+if command -v gh >/dev/null 2>&1; then
+  echo "Enabling GitHub Pages (workflow build)..."
+  gh api --method POST repos/shubhransh-gupta/FixFR/pages -f build_type=workflow 2>/dev/null \
+    || gh api repos/shubhransh-gupta/FixFR/pages -X PUT -f build_type=workflow 2>/dev/null \
+    || echo "  ⚠ Could not enable Pages via gh — enable manually: Settings → Pages → GitHub Actions"
+
+  echo "Triggering deploy..."
+  gh workflow run "Deploy to GitHub Pages" --ref main 2>/dev/null \
+    || echo "  ⚠ Could not trigger deploy — push to main or run workflow manually"
+else
+  echo ""
+  echo "Enable GitHub Pages:"
+  echo "  Settings → Pages → Build and deployment → GitHub Actions"
+fi
+
 echo ""
-echo "Enable GitHub Pages:"
-echo "  Settings → Pages → Build and deployment → GitHub Actions"
-echo "  Site: https://shubhransh-gupta.github.io/FixFR/"
+echo "Site: https://shubhransh-gupta.github.io/FixFR/"

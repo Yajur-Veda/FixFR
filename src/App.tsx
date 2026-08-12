@@ -191,8 +191,6 @@ export default function App() {
               Find who to contact →
             </button>
             <p className="coverage-note" style={{ marginTop: '1.5rem' }}>
-              No login. No complaint submission. Just the right place to go.
-              <br />
               Coverage varies by location — currently Bengaluru, Mysuru, Lucknow, Noida, Mumbai, Delhi.
             </p>
           </section>
