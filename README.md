@@ -16,7 +16,7 @@ Neural civic routing for India — describe your problem in plain English, recei
 
 <br /><br />
 
-[![Live](https://img.shields.io/badge/▶_LIVE-shubhransh--gupta.github.io%2FFixFR-00e5ff?style=for-the-badge&logo=githubpages&logoColor=white)](https://shubhransh-gupta.github.io/FixFR)
+[![Live](https://img.shields.io/badge/▶_LIVE-yajur--veda.github.io%2FFixFR-00e5ff?style=for-the-badge&logo=githubpages&logoColor=white)](https://yajur-veda.github.io/FixFR)
 [![Stack](https://img.shields.io/badge/Stack-React_19_·_Vite_·_TS-7c3aed?style=for-the-badge)](./ARCHITECTURE.md)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](./LICENSE)
 [![Static](https://img.shields.io/badge/Deploy-100%25_Static-f97316?style=for-the-badge&logo=cloudflare&logoColor=white)](#-system-architecture)
@@ -59,7 +59,7 @@ flowchart LR
 
 ```bash
 # ▸ CLONE
-git clone https://github.com/shubhransh-gupta/FixFR.git && cd FixFR
+git clone https://github.com/Yajur-Veda/FixFR.git && cd FixFR
 
 # ▸ INSTALL
 npm install

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CategoryId, FlowStep, QuestionId, RoutingResult } from './engine/types';
 import { CATEGORIES } from './engine/types';
 import { classifyProblem } from './engine/classifier';
@@ -43,6 +43,16 @@ export default function App() {
   const [selectedState, setSelectedState] = useState('');
   const [showEscalation, setShowEscalation] = useState(false);
   const [mapReady, setMapReady] = useState(false);
+  const transitionTimerRef = useRef<number | null>(null);
+
+  const clearTransitionTimer = useCallback(() => {
+    if (transitionTimerRef.current !== null) {
+      window.clearTimeout(transitionTimerRef.current);
+      transitionTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => clearTransitionTimer, [clearTransitionTimer]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -71,30 +81,43 @@ export default function App() {
     setStep('location');
   };
 
-  const handleLocationSelect = (loc: LocationEntry) => {
-    setLocation(loc);
-    setGeoError('');
-    setMapReady(false);
-    setStep('map');
-    setTimeout(() => {
-      const qs = getQuestionsForCategory(category!, {});
-      if (qs.length > 0) {
-        setStep('questions');
-      } else {
-        computeResult(loc, answers);
-      }
-    }, 900);
-  };
-
   const computeResult = useCallback(
     (loc: LocationEntry, ans: Partial<Record<QuestionId, string>>) => {
       if (!category) return;
       const r = routeComplaint(category, loc, ans, problemText);
+      if (!r) {
+        setGeoError('No matching authority found for this location and issue. Please try another location or category.');
+        setStep('location');
+        return;
+      }
       setResult(r);
       setStep('result');
     },
     [category, problemText],
   );
+
+  const handleLocationSelect = (loc: LocationEntry) => {
+    if (!category) {
+      setStep('category');
+      return;
+    }
+    clearTransitionTimer();
+    setLocation(loc);
+    setAnswers({});
+    setResult(null);
+    setGeoError('');
+    setMapReady(false);
+    setStep('map');
+    transitionTimerRef.current = window.setTimeout(() => {
+      transitionTimerRef.current = null;
+      const qs = getQuestionsForCategory(category, {});
+      if (qs.length > 0) {
+        setStep('questions');
+      } else {
+        computeResult(loc, {});
+      }
+    }, 900);
+  };
 
   const handleAnswer = (qId: QuestionId, value: string) => {
     const next = { ...answers, [qId]: value };
@@ -137,6 +160,7 @@ export default function App() {
   };
 
   const reset = () => {
+    clearTransitionTimer();
     setStep('home');
     setProblemText('');
     setCategory(null);
@@ -271,7 +295,7 @@ export default function App() {
                 <div className="location-card-name">📍 {location.name}</div>
                 <div className="location-card-sub">{location.state}, India</div>
               </div>
-              <button className="btn-secondary" onClick={() => { setStep('location'); setResult(null); }}>
+              <button className="btn-secondary" onClick={() => { clearTransitionTimer(); setStep('location'); setResult(null); }}>
                 Change
               </button>
             </div>
@@ -421,7 +445,7 @@ export default function App() {
 
       <footer className="footer">
         FixFr — Fix, for real. Open source civic routing.{' '}
-        <a href="https://github.com/shubhransh-gupta/FixFR" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Yajur-Veda/FixFR" target="_blank" rel="noopener noreferrer">GitHub</a>
       </footer>
     </>
   );

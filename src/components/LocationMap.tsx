@@ -16,6 +16,7 @@ export default function LocationMap({ location, onReady }: Props) {
 
   useEffect(() => {
     let cancelled = false;
+    setFailed(false);
 
     async function init() {
       try {

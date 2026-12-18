@@ -5,13 +5,13 @@
   "type": "module",
   "description": "FixFr — Fix, for real. Who owns this civic problem? Static complaint routing for India.",
   "license": "MIT",
-  "homepage": "https://shubhransh-gupta.github.io/FixFR/",
+  "homepage": "https://yajur-veda.github.io/FixFR/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/shubhransh-gupta/FixFR.git"
+    "url": "git+https://github.com/Yajur-Veda/FixFR.git"
   },
   "bugs": {
-    "url": "https://github.com/shubhransh-gupta/FixFR/issues"
+    "url": "https://github.com/Yajur-Veda/FixFR/issues"
   },
   "keywords": ["fixfr", "civic-tech", "complaint-routing", "india", "github-pages", "open-source"],
   "scripts": {
