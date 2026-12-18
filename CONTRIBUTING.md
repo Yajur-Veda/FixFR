@@ -44,4 +44,4 @@ Routing rules live in `data/problems.json`. Code changes to `src/engine/router.t
 
 ## Questions?
 
-Open an issue at https://github.com/shubhransh-gupta/FixFR/issues
+Open an issue at https://github.com/Yajur-Veda/FixFR/issues
